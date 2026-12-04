@@ -6,6 +6,14 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 
 
 ## Índice
+- Caracterísitcas de la versión: 3.0
+- Arquitectura del sistema
+- Hardware usado
+- Conexiones del hardware
+- Scripts y tests unitarios
+- Protocolo de codificación de los mensajes
+- Recorrido por las versiones documentado en vídeos
+- Uso de la inteligencia artifical (IA)
 
 
 ## Caracterísitcas de la versión: 3.0
@@ -32,6 +40,13 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 - Botones para el control del servomotor del radar (Fijar ángulo, Desfijar ángulo (hacer barridos)).
 - Botones para modificar los valores de temperatura y humedad a partir de los cuales se alertará al usuario en caso de que se superen.
 
+### Sistema de verificación por CHECKSUM
+Ambos códigos de arduino incluyen dos funciones extra:
+La primera función (enviarConChecksum) se llama cada vez que se va a enviar un mensaje. Suma los bytes del mensaje que va a enviar, y este valor lo añade al final.
+La segunda función (verificarChecksum) se llama cada vez que se recibe un mensaje. Suma los bytes del mensaje que le ha llegado, y comprueba que coincide con el valor al final del mensaje recibido, que es el checksum creado por el que envió el mensaje.
+
+### Simulación de una órbita circular en el SAT
+El código del SAT incluye nuevas constantes y una función (simular_orbita) donde se simula en un plano cartesiano XY un movimiento circular uniforme.
 
 ## Arquitectura del sistema
 
@@ -121,7 +136,7 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 <img width="972" height="896" alt="Captura de pantalla 2026-12-04 112152" src="https://github.com/user-attachments/assets/02e74f77-86e5-4abd-8ff6-170811e84447" />
 
 
-## Recorrido por las versiones documentado en vídeos:
+## Recorrido por las versiones documentado en vídeos
 - [Vídeo de la versión 1](https://youtu.be/EAymErKZG9A?si=buH1tQA3QK20ozV5)
 - [Vídeo de la versión 2](https://youtu.be/waNqrN2JaJw?si=5WFZBkNw5Bl8qWMY)
 - Vídeo de la versión 3 (FALTA)
