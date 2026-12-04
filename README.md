@@ -4,10 +4,33 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 
 <img width="1600" height="1183" alt="unnamed" src="https://github.com/user-attachments/assets/9a6e4b8e-1814-4459-8d81-a956321286d0" />
 
+
 ## Índice
 
 
-## Caracterísitcas de la versión: 2.0
+## Caracterísitcas de la versión: 3.0
+### Datos SAT --> GCS (Interfaz gráfica de Python)
+- Heartbeat.
+- Temperatura y humedad.
+- Medias de temperatura y humedad.
+- Ángulo y distancia.
+- Posición X e Y.
+- Errores de lectura de los sensores.
+
+### Datos GCS (Interfaz gráfica de Python)--> SAT
+- Modificar el periodo de envío de temperatura y humedad, incluyendo sus medias.
+- Parar o reanudar el envío de temperatura y humedad, incluyendo sus medias.
+- Calcular la media en el SAT y enviarla, o no (en este caso las calcula la GCS).
+- Fijar un ángulo del radar o hacer barridos.
+
+### Interfaz gráfica de Python
+- Gráfico cartesiano 2D de temperatura con dos valores sobre el mismo, uno para la temperatura, y otro para su media.
+- Gráfico cartesiano 2D de humedad con dos valores sobre el mismo, uno para la temperatura, y otro para su media.
+- Gráfico polar 2D de ángulo y distancia.
+- Gráfico cartesiano 2D de la órbita del satélite, que incluye la trayectoria que sigue este, y la superfñicie de la Tierra.
+- Botones para el control de envío de datos (Iniciar, Parar, Reanudar, Modificar periodo de envío).
+- Botones para el control del servomotor del radar (Fijar ángulo, Desfijar ángulo (hacer barridos)).
+- Botones para modificar los valores de temperatura y humedad a partir de los cuales se alertará al usuario en caso de que se superen.
 
 
 ## Arquitectura del sistema
@@ -16,17 +39,22 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 ## Hardware usado
 ### SAT
 - Placa Arduino UNO
+- Protoboard de ELEGOO
 - Sensor de temperatura y humedad DHT11
 - Sensor de ultrasonidos HC-SR04
 - Servomotor SG90
 - LED
-- Cables de protoboard o de tipo jumper
-- Cable de 
+- Módulo de comunicación LoRA
+- Antena LoRa
+- Cables de protoboard
 
 ### GCS
 - Placa Arduino UNO
+- Protoboard de ELEGOO
 - LED
-- Cables de protoboard o de tipo jumper
+- Módulo de comunicación LoRa
+- Antena LoRa
+- Cables de protoboard
 
 
 ## Conexiones del hardware
@@ -51,29 +79,33 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
   - Ánodo (Extremo largo, positivo +) --> Pin 13
   - Cátodo (Extremo corto, negativo -) --> GND
 
-  Módulo de comunicación SoftwareSerial
-  - RX --> Pin 10
-  - TX --> Pin 11
-  - GND --> GND (GCS)
+  Módulo de comunicación LoRa
+  - GND --> GND
+  - VCC --> 5V
+  - EN --> GND
+  - RXD --> Pin 11 (Pin 11 --> 10kΩ --> RXD --> 10kΩ + 10kΩ --> GND)
+  - TXD --> Pin 10
 
 ### GCS
  LED Indicador
   - Ánodo (Extremo largo, positivo +) --> Pin 13
   - Cátodo (Extremo corto, negativo -) --> GND
 
-  Módulo de comunicación SoftwareSerial
-  - RX --> Pin 10
-  - TX --> Pin 11
-  - GND --> GND (SAT)
+  Módulo de comunicación LoRa
+  - GND --> GND
+  - VCC --> 5V
+  - EN --> GND
+  - RXD --> Pin 11 (Pin 11 --> 10kΩ --> RXD --> 10kΩ + 10kΩ --> GND)
+  - TXD --> Pin 10
 
 
 ## Scripts y tests unitarios
 ### SAT
-- SAT_2.ino
+- SAT_3.ino
 
 ### GCS
-- GCS_2.ino
-- Interfaz_2.py
+- GCS_3.ino
+- Interfaz_3.py
 
 ### Tests Unitarios
 - UNIT_COMMS_SAT.ino
@@ -86,19 +118,21 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 
 
 ## Protocolo de codificación de los mensajes
-<img width="489" height="395" alt="ProtocoloCodificacionMensajesV2" src="https://github.com/user-attachments/assets/f9c00148-850c-447a-9f9f-44153f48d438" />
+<img width="972" height="896" alt="Captura de pantalla 2026-12-04 112152" src="https://github.com/user-attachments/assets/02e74f77-86e5-4abd-8ff6-170811e84447" />
 
 
 ## Recorrido por las versiones documentado en vídeos:
 - [Vídeo de la versión 1](https://youtu.be/EAymErKZG9A?si=buH1tQA3QK20ozV5)
 - [Vídeo de la versión 2](https://youtu.be/waNqrN2JaJw?si=5WFZBkNw5Bl8qWMY)
+- Vídeo de la versión 3 (FALTA)
 
 
 ## Uso de la inteligencia artifical (IA)
 En este proyecto, se ha hecho un uso de la inteligencia artificial como herramienta para diversas tareas:
-- Organizar ideas: desde qué queremos que haga el SAT y la GCS, hasta buscar el protocolo de codificación de mensajes más intuitivo para el prograamdor/a
-- Estructurar, ordenar y revisar los códigos más largos y propensos al desorden
-- Buscar e implementar soluciones para los problemas causados por las funciones de distintas librerías de arduino pisándose las unas a las otras
-- Aprender lo que no aparecía de forma explícita en la guía del proyecto
+- Organizar ideas: desde qué queremos que haga el SAT y la GCS, hasta buscar el protocolo de codificación de mensajes más intuitivo para el prograamdor/a.
+- Estructurar, ordenar y revisar los códigos más largos y propensos al desorden.
+- Añadir comentarios a los códigos para seccionarlos y facilitar su lectura y modificación.
+- Buscar e implementar soluciones para los problemas causados por las funciones de distintas librerías de arduino pisándose las unas a las otras.
+- Aprender lo que no aparecía de forma explícita en la guía del proyecto.
 
 
