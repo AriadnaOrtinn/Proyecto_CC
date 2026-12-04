@@ -48,6 +48,10 @@ La segunda función (verificarChecksum) se llama cada vez que se recibe un mensa
 ### Simulación de una órbita circular en el SAT
 El código del SAT incluye nuevas constantes y una función (simular_orbita) donde se simula en un plano cartesiano XY un movimiento circular uniforme.
 
+## Qué nos ha faltado
+Esta versión incluye todo lo que se nos pedía, salvo el registro de eventos en distintos ficheros de texto (.txt), dado a que junto con las complicaciones que hemos tenido con el LoRa, el tiempo se nos ha quedado corto.
+Así que, dicho registro de eventos será programado e incluido en la próxima versión, junto con las nuevas adiciones extra.
+
 ## Arquitectura del sistema
 
 
