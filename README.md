@@ -143,7 +143,7 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
 ## Recorrido por las versiones documentado en vídeos
 - [Vídeo de la versión 1](https://youtu.be/EAymErKZG9A?si=buH1tQA3QK20ozV5)
 - [Vídeo de la versión 2](https://youtu.be/waNqrN2JaJw?si=5WFZBkNw5Bl8qWMY)
-- Vídeo de la versión 3 (FALTA)
+- [Vídeo de la versión 3](https://www.youtube.com/watch?v=DOME02hsSDQ)
 
 
 ## Uso de la inteligencia artifical (IA)
