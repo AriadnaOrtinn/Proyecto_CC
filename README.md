@@ -137,7 +137,8 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
 
 
 ## Protocolo de codificación de los mensajes
-<img width="972" height="896" alt="Captura de pantalla 2026-12-04 112152" src="https://github.com/user-attachments/assets/02e74f77-86e5-4abd-8ff6-170811e84447" />
+<img width="759" height="898" alt="Captura de pantalla 2026-12-17 184638" src="https://github.com/user-attachments/assets/cb3f0755-88cb-4238-b602-0c4b3f06b6e5" />
+
 
 
 ## Recorrido por las versiones documentado en vídeos
