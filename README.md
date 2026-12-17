@@ -149,9 +149,9 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
 ## Uso de la inteligencia artifical (IA)
 En este proyecto, se ha hecho un uso de la inteligencia artificial como herramienta para diversas tareas:
 - Organizar ideas: desde qué queremos que haga el SAT y la GCS, hasta buscar el protocolo de codificación de mensajes más intuitivo para el prograamdor/a.
-- Estructurar, ordenar y revisar los códigos más largos y propensos al desorden.
-- Añadir comentarios a los códigos para seccionarlos y facilitar su lectura y modificación.
+- Estructurar, ordenar, revisar y optimizar los códigos más largos y propensos al desorden.
+- Añadir comentarios a los códigos para seccionarlos y facilitar su lectura, comprensión y modificación.
 - Buscar e implementar soluciones para los problemas causados por las funciones de distintas librerías de arduino pisándose las unas a las otras.
-- Aprender lo que no aparecía de forma explícita en la guía del proyecto.
+- Aprender sobre lo que no aparecía de forma explícita en la guía del proyecto, además de usarla como asistenta de programación.
 
 
