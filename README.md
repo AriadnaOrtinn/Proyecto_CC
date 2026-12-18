@@ -5,7 +5,7 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 <img width="1600" height="1183" alt="unnamed" src="https://github.com/user-attachments/assets/9a6e4b8e-1814-4459-8d81-a956321286d0" />
 
 
-## Índice
+## Índice ℹ️
 - Caracterísitcas de la versión definitiva
 - Arquitectura del sistema
 - Hardware usado
@@ -16,7 +16,7 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 - Uso de la inteligencia artifical (IA)
 
 
-## Caracterísitcas de la versión definitiva: lo que envia/recibe cada componente del sistema satelital, la interfaz de usuario, y otras funciones
+## Caracterísitcas de la versión definitiva: lo que envia/recibe cada componente del sistema satelital, la interfaz de usuario, y otras funciones ⭐
 ### Datos SAT --> GCS (Interfaz gráfica de Python)
 - Heartbeat.
 - Temperatura y humedad.
@@ -65,7 +65,7 @@ El sistema satelital incluye módulos de comunicación LoRa con sus respectivas 
 ## Arquitectura del sistema
 
 
-## Hardware usado
+## Hardware usado 💻
 ### SAT
 - Placa Arduino MEGA2560 R3
 - Protoboard de ELEGOO
@@ -90,7 +90,7 @@ El sistema satelital incluye módulos de comunicación LoRa con sus respectivas 
 - Cables de protoboard de tipo "jumper"
 
 
-## Conexiones del hardware
+## Conexiones del hardware 🖲️
 ### SAT
   Sensor de temperatura y humedad DHT11:
   - VCC --> 5V
@@ -164,7 +164,7 @@ El sistema satelital incluye módulos de comunicación LoRa con sus respectivas 
   - TXD --> Pin 10
 
 
-## Scripts y tests unitarios
+## Scripts y tests unitarios (C++ y Python) 🐍
 ### SAT
 - SAT_4.ino
 
@@ -182,19 +182,19 @@ El sistema satelital incluye módulos de comunicación LoRa con sus respectivas 
 - UNIT_SERVO.ino
 
 
-## Protocolo de codificación de los mensajes
+## Protocolo de codificación de los mensajes 📋
 <img width="759" height="898" alt="Captura de pantalla 2026-12-17 184638" src="https://github.com/user-attachments/assets/cb3f0755-88cb-4238-b602-0c4b3f06b6e5" />
 
 
 
-## Recorrido por las versiones documentado en vídeos
+## Recorrido por las versiones documentado en vídeos 🎞️
 - [Vídeo de la versión 1](https://youtu.be/EAymErKZG9A?si=buH1tQA3QK20ozV5)
 - [Vídeo de la versión 2](https://youtu.be/waNqrN2JaJw?si=5WFZBkNw5Bl8qWMY)
 - [Vídeo de la versión 3](https://www.youtube.com/watch?v=DOME02hsSDQ)
 - [Vídeo de la versión 4 (FINAL)](link)
 
 
-## Uso de la inteligencia artifical (IA)
+## Uso de la inteligencia artifical (IA) 🤖
 En este proyecto, se ha hecho un uso de la inteligencia artificial como herramienta para diversas tareas:
 - Organizar ideas: desde qué queremos que haga el SAT y la GCS, hasta buscar el protocolo de codificación de mensajes más intuitivo para el prograamdor/a.
 - Estructurar, ordenar, revisar y optimizar los códigos más largos y propensos al desorden.
