@@ -6,7 +6,7 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 
 
 ## Índice
-- Caracterísitcas de la versión: 3.0
+- Caracterísitcas de la versión definitiva
 - Arquitectura del sistema
 - Hardware usado
 - Conexiones del hardware
@@ -16,64 +16,78 @@ Consiste en un sistema de comunicación entre un satélite (SAT) y una estación
 - Uso de la inteligencia artifical (IA)
 
 
-## Caracterísitcas de la versión: 3.0
+## Caracterísitcas de la versión definitiva: lo que envia/recibe cada componente del sistema satelital, la interfaz de usuario, y otras funciones
 ### Datos SAT --> GCS (Interfaz gráfica de Python)
 - Heartbeat.
 - Temperatura y humedad.
 - Medias de temperatura y humedad.
 - Ángulo y distancia.
-- Posición X e Y.
-- Errores de lectura de los sensores.
+- Posición XYZ.
+- Errores de lectura de los sensores de distancia, temperatura y humedad.
 
-### Datos GCS (Interfaz gráfica de Python)--> SAT
-- Modificar el periodo de envío de temperatura y humedad, incluyendo sus medias.
-- Parar o reanudar el envío de temperatura y humedad, incluyendo sus medias.
-- Calcular la media en el SAT y enviarla, o no (en este caso las calcula la GCS).
-- Fijar un ángulo del radar o hacer barridos.
+### Datos GCS (salen de la interfaz gráfica de Python) --> SAT
+- Modificar el periodo de envío de telemetría: temperatura, humedad, medias, ángulo del servomotor del radar, distancia detectada por el radar y posición XYZ en el espacio.
+- Parar o reanudar el envío de telemetría.
+- Elegir dónde se realizan los cálculos de las medias de temperatura y humedad: o bien en el satélite o en la estación de tierra.
+- Opción de fijar un ángulo del servomotor del radar, controlarlo manualmente mediante un potenciómetro, o que haga un barrido automático.
+- Modificar los parámetros orbitales básicos: radio de la órbita e inclinación.
 
 ### Interfaz gráfica de Python
 - Gráfico cartesiano 2D de temperatura con dos valores sobre el mismo, uno para la temperatura, y otro para su media.
 - Gráfico cartesiano 2D de humedad con dos valores sobre el mismo, uno para la temperatura, y otro para su media.
-- Gráfico polar 2D de ángulo y distancia.
-- Gráfico cartesiano 2D de la órbita del satélite, que incluye la trayectoria que sigue este, y la superfñicie de la Tierra.
-- Botones para el control de envío de datos (Iniciar, Parar, Reanudar, Modificar periodo de envío).
-- Botones para el control del servomotor del radar (Fijar ángulo, Desfijar ángulo (hacer barridos)).
-- Botones para modificar los valores de temperatura y humedad a partir de los cuales se alertará al usuario en caso de que se superen.
+- Gráfico polar 3D de ángulo y distancia que representa los datos del radar y su servomotor.
+- Gráfico cartesiano 3D de la órbita del satélite, que incluye la trayectoria que sigue este, y la Tierra.
+- Gráfico cartesiando 2D de latitud y longitud, representando el gorundtrack del satélite en su órbita actual.
+- Botones para el control de envío de datos (Iniciar, parar, reanudar y modificar periodo de envío).
+- Botones para el control del servomotor del radar (Fijar ángulo, control mediante potenciómetro o hacer barridos).
+- Ventanas para modificar los valores de temperatura y humedad a partir de los cuales se alertará al usuario en caso de que se superen.
+- Ventana para modificar los parámetros orbitáles esenciales de una órbita circular alrededor de la tierra: radio respecto al centro del cuerpo e inclinación.
+- Ventana para que el controlador pueda añadir sus observaciones.
+- Pop-ups para avisar sobre errores de lectura de los sensores, fallos en la comunicación cuando se dejan de recibir heartbeats, o temperaturas/humedades que superan el límite establecido por el usuario.
+- Sistema de logging en tres ficheros distintos, según la ocasión del evento: "alarmas.txt" para avisos sobre fallos de lectura en los sensores, temperaturas/humedades que superan el límite establecido por el usuario, o fallos en la comunicación, "observaciones.txt" para las observaciones del controlador, y "comandos.txt" para registrar qué y cuándo se tocan cosas en la interfaz, desde botones hasta modificaciones de valores.
+
+### Aspectos extra en la placa de la GCS
+- LED Verde: se enciende cada vez que se reciben datos de telemetría: temperatura, humedad, medias, ángulo del servomotor del radar, distancia detectada por el radar y posición XYZ en el espacio. También está en el SAT, y se enciende cada vez que se envían estos datos.
+- LED Blanco: se enciende cada vez que se recibe el heartbeat. También está en el SAT, y aquí se enciende cada vez que se envían el heartbeat.
+- LED Amarillo: se enciende cada vez que se envían órdenes al satélite: parar/reanudar el envío de telemetría, modificar periodo de envío de telemetría y modificar la posición del servomotor.
+- LED Rojo: se enciende cada vez que se reciben datos que indican errores de lectura en el sensor de temperatura y humedad o en el radar.
+- LED Azul: se mantiene encendido siempre y cuando haya comunicación establecida entre el SAT y la GCS. El criterio para dicha una comunicación establecida consiste en haber recibido un heartbeat (que se envía cada dos segundos y medio) en los últimos 5 segundos.
+- Buzzer pasivo: suena a la vez que se enciende el LED rojo, es decir, cuando se reciben datos que indican errores de lectura en el sensor de temperatura y humedad o en el radar.
 
 ### Sistema de verificación por CHECKSUM
-Ambos códigos de arduino incluyen dos funciones extra:
+Ambos códigos de arduino incluyen dos funciones extra para verificar que los datos llegan correctamente y no son corruptoss.
 La primera función (enviarConChecksum) se llama cada vez que se va a enviar un mensaje. Suma los bytes del mensaje que va a enviar, y este valor lo añade al final.
 La segunda función (verificarChecksum) se llama cada vez que se recibe un mensaje. Suma los bytes del mensaje que le ha llegado, y comprueba que coincide con el valor al final del mensaje recibido, que es el checksum creado por el que envió el mensaje.
 
-### Simulación de una órbita circular en el SAT
-El código del SAT incluye nuevas constantes y una función (simular_orbita) donde se simula en un plano cartesiano XY un movimiento circular uniforme.
-
-## Qué nos ha faltado
-Esta versión incluye todo lo que se nos pedía, salvo el registro de eventos en distintos ficheros de texto (.txt), dado a que junto con las complicaciones que hemos tenido con el LoRa, el tiempo se nos ha quedado corto.
-Así que, dicho registro de eventos será programado e incluido en la próxima versión, junto con las nuevas adiciones extra.
+### Comunicación inalámbrica mediante radio LoRa (Long Range) y codificación de los mensajes en binario
+El sistema satelital incluye módulos de comunicación LoRa con sus respectivas antenas, uno para cada componente del sistema. Este sitema permite la comunicación inalámbrica a larga distancia de los dos componentes, consumiendo una cantidad relativamente baja de potencia, cosa que permite que el resto de funciones de cada componente siga funcionando correctamente. Además, para no saturar la radio, se ha añadido un protocolo de codificación en binario antes de enviar un mensaje: una vez añadido el checksum al final del mensaje, este se codifica entero en binario y se envía. El receptor lo decodificará, revisará el checksum y lo ejecutará.
 
 ## Arquitectura del sistema
 
 
 ## Hardware usado
 ### SAT
-- Placa Arduino UNO
+- Placa Arduino MEGA2560 R3
 - Protoboard de ELEGOO
 - Sensor de temperatura y humedad DHT11
 - Sensor de ultrasonidos HC-SR04
 - Servomotor SG90
-- LED
+- x3 LEDs: Blanco, Verde, Amarillo
+- Resistencias: x3 10kOhm, x3 220Ohm
 - Módulo de comunicación LoRA
 - Antena LoRa
-- Cables de protoboard
+- Cables de protoboard de tipo "jumper"
 
 ### GCS
-- Placa Arduino UNO
+- Placa Arduino MEGA2560 R3
 - Protoboard de ELEGOO
-- LED
+- x5 LEDs: Blanco, Verde, Amarillo, Rojo, Azul
+- Resistencias: x3 10kΩ, x5 220Ω
+- Buzzer pasivo
+- Potenciómetro
 - Módulo de comunicación LoRa
 - Antena LoRa
-- Cables de protoboard
+- Cables de protoboard de tipo "jumper"
 
 
 ## Conexiones del hardware
@@ -94,8 +108,16 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
   - GND --> GND
   - SIGNAL --> Pin 9
 
-  LED Indicador
+  LED Verde
   - Ánodo (Extremo largo, positivo +) --> Pin 13
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  LED Blanco
+  - Ánodo (Extremo largo, positivo +) --> Pin 12
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  LED Amarillo
+  - Ánodo (Extremo largo, positivo +) --> Pin 5
   - Cátodo (Extremo corto, negativo -) --> GND
 
   Módulo de comunicación LoRa
@@ -106,8 +128,32 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
   - TXD --> Pin 10
 
 ### GCS
- LED Indicador
+ LED Verde
   - Ánodo (Extremo largo, positivo +) --> Pin 13
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  LED Blanco
+  - Ánodo (Extremo largo, positivo +) --> Pin 7
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  LED Amarillo
+  - Ánodo (Extremo largo, positivo +) --> Pin 6
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  LED Rojo
+  - Ánodo (Extremo largo, positivo +) --> Pin 5
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  LED Azul
+  - Ánodo (Extremo largo, positivo +) --> Pin 12
+  - Cátodo (Extremo corto, negativo -) --> GND
+
+  Potenciómetro
+  - Patas de corriente (orden indiferente) --> 5V, GND
+  - Pata de lectura --> Pin A0
+
+  Buzzer
+  - Ánodo (Extremo largo, positivo +) --> Pin 3
   - Cátodo (Extremo corto, negativo -) --> GND
 
   Módulo de comunicación LoRa
@@ -120,11 +166,11 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
 
 ## Scripts y tests unitarios
 ### SAT
-- SAT_3.ino
+- SAT_4.ino
 
 ### GCS
-- GCS_3.ino
-- Interfaz_3.py
+- GCS_4.ino
+- Interfaz_4.py
 
 ### Tests Unitarios
 - UNIT_COMMS_SAT.ino
@@ -145,6 +191,7 @@ Así que, dicho registro de eventos será programado e incluido en la próxima v
 - [Vídeo de la versión 1](https://youtu.be/EAymErKZG9A?si=buH1tQA3QK20ozV5)
 - [Vídeo de la versión 2](https://youtu.be/waNqrN2JaJw?si=5WFZBkNw5Bl8qWMY)
 - [Vídeo de la versión 3](https://www.youtube.com/watch?v=DOME02hsSDQ)
+- [Vídeo de la versión 4 (FINAL)](link)
 
 
 ## Uso de la inteligencia artifical (IA)
