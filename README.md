@@ -191,6 +191,8 @@ Los mensajes se transmiten en texto con campos separados por `:` y terminan con 
 | **5** | `5:X:Y:Z` (posición orbital 3D) | `5:R:i` (radio e inclinación) | — |
 | **6** | — | `6:θ_servo` (ángulo manual) | — |
 
+Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a binario para no saturar el LoRa.
+
 
 ---
 
