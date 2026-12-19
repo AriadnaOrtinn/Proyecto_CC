@@ -3,7 +3,7 @@
 Este es el proyecto de **Ciencias de la Computación** del **Grupo 11**, formado por **Simón Ferrándiz**, **Alba Segarra** y **Ariadna Ortin**.
 
 Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estación de tierra (**GCS**, siglas de *Ground Control Station*) utilizando dos placas de Arduino (una para cada componente) y una interfaz gráfica para la estación de tierra desarrollada en **Python**.
-
+<img width="1600" height="1183" alt="WhatsApp Image 2026-12-19 at 14 43 41" src="https://github.com/user-attachments/assets/4dca1e73-3e9e-4cae-88ae-acfb87e9baf2" />
 ---
 
 ## Índice ℹ️
