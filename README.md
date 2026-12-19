@@ -205,10 +205,10 @@ Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a bina
 
 ## Recorrido por las versiones documentado en vídeos 🎞️
 
-- **Vídeo de la versión 1:** [Añadir enlace]
-- **Vídeo de la versión 2:** [Añadir enlace]
-- **Vídeo de la versión 3:** [Añadir enlace]
-- **Vídeo de la versión 4 (FINAL):** [Añadir enlace]
+- [**Vídeo de la versión 1**](https://www.youtube.com/watch?v=EAymErKZG9A)
+- [**Vídeo de la versión 2**](https://www.youtube.com/watch?v=waNqrN2JaJw)
+- [**Vídeo de la versión 3**](https://www.youtube.com/watch?v=DOME02hsSDQ)
+- [**Vídeo de la versión 4 (FINAL)**]()
 
 ---
 
