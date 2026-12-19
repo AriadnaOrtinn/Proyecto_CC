@@ -3,7 +3,9 @@
 Este es el proyecto de **Ciencias de la Computación** del **Grupo 11**, formado por **Simón Ferrándiz**, **Alba Segarra** y **Ariadna Ortin**.
 
 Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estación de tierra (**GCS**, siglas de *Ground Control Station*) utilizando dos placas de Arduino (una para cada componente) y una interfaz gráfica para la estación de tierra desarrollada en **Python**.
+
 <img width="1600" height="1183" alt="WhatsApp Image 2026-12-19 at 14 43 41" src="https://github.com/user-attachments/assets/4dca1e73-3e9e-4cae-88ae-acfb87e9baf2" />
+
 ---
 
 ## Índice ℹ️
@@ -12,10 +14,12 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 - [Arquitectura del sistema](#arquitectura-del-sistema)
 - [Hardware usado](#hardware-usado)
 - [Conexiones del hardware](#conexiones-del-hardware)
-- [Scripts y tests unitarios](#scripts-y-tests-unitarios)
+- [Estructura del repositorio, scripts y tests unitarios](#estructura-del-repositorio-scripts-y-tests-unitarios)
+- [Requisitos y puesta en marcha](#requisitos-y-puesta-en-marcha)
 - [Protocolo de codificación de los mensajes](#protocolo-de-codificación-de-los-mensajes)
+- [Resolución de problemas frecuentes](#resolución-de-problemas-frecuentes)
 - [Recorrido por las versiones documentado en vídeos](#recorrido-por-las-versiones-documentado-en-vídeos)
-- [Uso de la inteligencia artificial (IA)](#uso-de-la-inteligencia-artificial-ia)
+- [Declaración de uso de la inteligencia artificial (IA)](#declaración-de-uso-de-la-inteligencia-artificial-ia)
 
 ---
 
@@ -64,7 +68,7 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 
 ### Sistema de verificación por CHECKSUM y enlace de comunicación
 - **Verificación por *checksum*:** `enviarConChecksum` suma los bytes del cuerpo del mensaje y añade el resultado al final; `verificarChecksum` recalcula la suma al recibirlo y comprueba que coincide para descartar mensajes corruptos.
-- **Enlace de comunicación:** el montaje incorpora módulos LoRa con antena para enlace inalámbrico de largo alcance y bajo consumo, además de la comunicación serie entre placas y la interfaz Python.
+- **Enlace de comunicación:** el montaje incorpora módulos LoRa con antena para enlace inalámbrico de largo alcance y bajo consumo, además de la comunicación serie entre placas y la interfaz Python. *(Indicad aquí si en la entrega final el enlace activo entre placas es UART/serie directo o LoRa/codificación binaria).*
 
 ---
 
@@ -80,7 +84,7 @@ El sistema se divide en tres partes conectadas:
 ## Hardware usado 🖲️
 
 ### SAT
-- Placa Arduino MEGA 2560 R3]
+- Placa Arduino MEGA 2560 R3
 - Protoboard de ELEGOO
 - Sensor de temperatura y humedad DHT11
 - Sensor de ultrasonidos HC-SR04
@@ -118,30 +122,57 @@ El sistema se divide en tres partes conectadas:
 - **LED Blanco:** Ánodo → `Pin 7`, Cátodo → `GND` (con resistencia de 220 Ω)
 - **LED Amarillo:** Ánodo → `Pin 6`, Cátodo → `GND` (con resistencia de 220 Ω)
 - **LED Rojo:** Ánodo → `Pin 5`, Cátodo → `GND` (con resistencia de 220 Ω)
-- **LED Azul:** Ánodo → `Pin 12`, Cátodo → `GND` (con resistencia de 220 Ω)[
+- **LED Azul:** Ánodo → `Pin 12`, Cátodo → `GND` (con resistencia de 220 Ω)
 - **Potenciómetro:** extremos a `5V` y `GND`, pata central (lectura) → `Pin A0`
 - **Buzzer pasivo:** Ánodo → `Pin 3`, Cátodo → `GND`
 - **Módulo LoRa:** `GND` → `GND`, `VCC` → `5V`, `EN` → `GND`, `RXD` → divisor resistivo desde `Pin 11` (`Pin 11` → `10 kΩ` → `RXD` y `10 kΩ` a `GND`), `TXD` → `Pin 10`
 
 ---
 
-## Scripts y tests unitarios 🐍
+## Estructura del repositorio, scripts y tests unitarios 🐍
 
-### SAT
-- `SAT_4.ino` (o `SAT_4_Alba.ino` en la rama/versión de trabajo)
+```text
+Proyecto_CC/
+├── README.md
+├── SAT_4.ino                  # Código principal del satélite
+├── GCS_4.ino                  # Código principal de la estación de tierra
+├── Interfaz_4.py              # Interfaz gráfica en Python
+├── tierra.jpg                 # Textura/mapa usado en Órbita 3D y Groundtrack
+├── tests_unitarios/           # Pruebas por módulo de hardware y comunicaciones
+│   ├── UNIT_COMMS_SAT.ino
+│   ├── UNIT_COMMS_GCS.ino
+│   ├── UNIT_DHT11.ino
+│   ├── UNIT_LED.ino
+│   ├── UNIT_RADAR.ino
+│   ├── UNIT_RADAR_SWEEP.ino
+│   └── UNIT_SERVO.ino
+└── logs/                      # Generados al ejecutar la interfaz (si aplica)
+    ├── alarmas.txt
+    ├── observaciones.txt
+    └── comandos.txt
+```
 
-### GCS
-- `GCS_4.ino` (o `GCS_4_Alba.ino` en la rama/versión de trabajo)
-- `Interfaz_4.py` (o `Interfaz_4_Alba.py` en la rama/versión de trabajo)
+---
 
-### Tests unitarios
-- `UNIT_COMMS_SAT.ino`
-- `UNIT_COMMS_GCS.ino`
-- `UNIT_DHT11.ino`
-- `UNIT_LED.ino`
-- `UNIT_RADAR.ino`
-- `UNIT_RADAR_SWEEP.ino`
-- `UNIT_SERVO.ino`
+## Requisitos y puesta en marcha
+
+### Librerías necesarias
+- **Arduino IDE:** `DHT sensor library` (Adafruit), `Servo` y `SoftwareSerial` (además de las librerías del módulo LoRa si se emplean).
+- **Python 3:** `pyserial`, `numpy` y `matplotlib` (`tkinter` suele venir incluido con la instalación estándar de Python).
+
+```bash
+pip install pyserial numpy matplotlib
+```
+
+### Pasos para ejecutar el sistema
+1. Carga el código del satélite `SAT_4.ino` en la placa Arduino del SAT y el de la estación de tierra `GCS_4.ino` en la placa de la GCS.
+2. Cierra el Monitor Serie del Arduino IDE antes de ejecutar la interfaz para evitar que el puerto serie quede bloqueado.
+3. Revisa el puerto serie configurado en el script de Python (por ejemplo `COM11` en Windows o `/dev/ttyUSB...` en Linux/macOS) y la presencia de `tierra.jpg` en la misma carpeta.
+4. Ejecuta la interfaz gráfica y pulsa **Iniciar**:
+
+```bash
+python Interfaz_4.py
+```
 
 ---
 
@@ -158,6 +189,14 @@ Los mensajes se transmiten en texto con campos separados por `:` y terminan con 
 | **4** | `4:θ:d` (ángulo y distancia radar) | `4:θ` (fijar), `4:-1` (barrido), `4:-2` (manual) | — |
 | **5** | `5:X:Y:Z` (posición orbital 3D) | `5:R:i` (radio e inclinación) | — |
 | **6** | — | `6:θ_servo` (ángulo manual) | — |
+
+
+---
+
+## Resolución de problemas frecuentes
+
+- **Error al abrir el puerto serie en Python:** suele ocurrir porque el Monitor Serie del Arduino IDE está abierto o el puerto (`COM...` / `/dev/...`) es distinto al configurado en el script. Cierra otras conexiones al puerto y comprueba el nombre asignado por el sistema operativo.
+- **Errores de lectura en DHT11 o radar (`2:T`, `2:H`, `2:0`, `2:R`):** revisa las conexiones `5V`/`GND`/señal, el tiempo de estabilización del DHT11 o posibles obstáculos/fuera de rango (`0–50 cm`) en el sensor de ultrasonidos.
 
 ---
 
