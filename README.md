@@ -69,7 +69,7 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 
 ### Sistema de verificación por CHECKSUM y enlace de comunicación
 - **Verificación por *checksum*:** `enviarConChecksum` suma los bytes del cuerpo del mensaje y añade el resultado al final; `verificarChecksum` recalcula la suma al recibirlo y comprueba que coincide para descartar mensajes corruptos.
-- **Enlace de comunicación:** el montaje incorpora módulos LoRa con antena para enlace inalámbrico de largo alcance y bajo consumo, además de la comunicación serie entre placas y la interfaz Python. *(Indicad aquí si en la entrega final el enlace activo entre placas es UART/serie directo o LoRa/codificación binaria).*
+- **Enlace de comunicación:** el montaje incorpora módulos LoRa con antena para enlace inalámbrico de largo alcance y bajo consumo, además de la comunicación serie entre placas y la interfaz Python. Si se utiliza LoRa, deben emplearse las versiones `SAT_FINAL_BINARY.ino` y `GCS_FINAL_BINARY.ino` (que codifican los mensajes en binario para no saturar el LoRa); si no se usa LoRa, pueden emplearse también las versiones normales `SAT_FINAL.ino` y `GCS_FINAL.ino`.
 
 ---
 
@@ -139,10 +139,10 @@ El sistema se divide en tres partes conectadas:
 ```text
 Proyecto_CC/
 ├── README.md
-├── SAT_FINAL.ino              # Código principal del satélite
-├── SAT_FINAL_BINARY           # Código principal del satélite con codificación en binario
-├── GCS_FINAL.ino              # Código principal de la estación de tierra
-├── GCS_FINAL_BINARY.ino       # Código principal de la estación de tierra con codificación en binario
+├── SAT_FINAL.ino              # Código principal del satélite (sin codificación binaria para LoRa)
+├── SAT_FINAL_BINARY.ino       # Código principal del satélite con codificación en binario (para LoRa)
+├── GCS_FINAL.ino              # Código principal de la estación de tierra (sin codificación binaria para LoRa)
+├── GCS_FINAL_BINARY.ino       # Código principal de la estación de tierra con codificación en binario (para LoRa)
 ├── Interfaz_4.py              # Interfaz gráfica en Python
 ├── tierra.jpg                 # Textura/mapa usado en Órbita 3D y Groundtrack
 ├── UNIT/                      # Tests unitarios para pruebas por módulo de hardware y comunicaciones
@@ -152,7 +152,7 @@ Proyecto_CC/
 │   ├── UNIT_LED.ino
 │   ├── UNIT_RADAR.ino
 │   ├── UNIT_RADAR_SWEEP.ino
-│   └── UNIT_SERVO.ino                    
+│   └── UNIT_SERVO.ino
 ├── alarmas.txt                # Generados al ejecutar la interfaz
 ├── observaciones.txt
 └── comandos.txt
@@ -172,7 +172,9 @@ pip install pyserial numpy matplotlib
 ```
 
 ### Pasos para ejecutar el sistema
-1. Carga el código del satélite `SAT_4.ino` en la placa Arduino del SAT y el de la estación de tierra `GCS_4.ino` en la placa de la GCS.
+1. Carga el código del satélite en la placa Arduino del SAT y el de la estación de tierra en la placa de la GCS:
+   - **Con LoRa:** usa `SAT_FINAL_BINARY.ino` en el SAT y `GCS_FINAL_BINARY.ino` en la GCS.
+   - **Sin LoRa:** puedes usar `SAT_FINAL.ino` y `GCS_FINAL.ino` (o también las versiones `*_BINARY.ino` si aplican).
 2. Cierra el Monitor Serie del Arduino IDE antes de ejecutar la interfaz para evitar que el puerto serie quede bloqueado.
 3. Revisa el puerto serie configurado en el script de Python (por ejemplo `COM11` en Windows o `/dev/ttyUSB...` en Linux/macOS) y la presencia de `tierra.jpg` en la misma carpeta.
 4. Ejecuta la interfaz gráfica y pulsa **Iniciar**:
@@ -198,8 +200,7 @@ Los mensajes se transmiten en texto con campos separados por `:` y terminan con 
 | **5** | `5:X:Y:Z` (posición orbital 3D) | `5:R:i` (radio e inclinación) | — |
 | **6** | — | `6:θ_servo` (ángulo manual) | — |
 
-Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a binario para no saturar el LoRa.
-
+Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a binario para no saturar el LoRa (en las versiones `*_BINARY.ino`).
 
 ---
 
