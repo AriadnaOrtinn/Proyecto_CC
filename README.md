@@ -134,22 +134,23 @@ El sistema se divide en tres partes conectadas:
 ```text
 Proyecto_CC/
 ├── README.md
-├── SAT_4.ino                  # Código principal del satélite
-├── GCS_4.ino                  # Código principal de la estación de tierra
+├── SAT_FINAL.ino              # Código principal del satélite
+├── SAT_FINAL_BINARY           # Código principal del satélite con codificación en binario
+├── GCS_FINAL.ino              # Código principal de la estación de tierra
+├── GCS_FINAL_BINARY.ino       # Código principal de la estación de tierra con codificación en binario
 ├── Interfaz_4.py              # Interfaz gráfica en Python
 ├── tierra.jpg                 # Textura/mapa usado en Órbita 3D y Groundtrack
-├── tests_unitarios/           # Pruebas por módulo de hardware y comunicaciones
+├── UNIT/                      # Tests unitarios para pruebas por módulo de hardware y comunicaciones
 │   ├── UNIT_COMMS_SAT.ino
 │   ├── UNIT_COMMS_GCS.ino
 │   ├── UNIT_DHT11.ino
 │   ├── UNIT_LED.ino
 │   ├── UNIT_RADAR.ino
 │   ├── UNIT_RADAR_SWEEP.ino
-│   └── UNIT_SERVO.ino
-└── logs/                      # Generados al ejecutar la interfaz (si aplica)
-    ├── alarmas.txt
-    ├── observaciones.txt
-    └── comandos.txt
+│   └── UNIT_SERVO.ino                    
+├── alarmas.txt                # Generados al ejecutar la interfaz
+├── observaciones.txt
+└── comandos.txt
 ```
 
 ---
