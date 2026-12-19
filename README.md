@@ -158,7 +158,6 @@ Los mensajes se transmiten en texto con campos separados por `:` y terminan con 
 | **4** | `4:θ:d` (ángulo y distancia radar) | `4:θ` (fijar), `4:-1` (barrido), `4:-2` (manual) | — |
 | **5** | `5:X:Y:Z` (posición orbital 3D) | `5:R:i` (radio e inclinación) | — |
 | **6** | `6:θ_servo` (ángulo potenciómetro) | `6:θ_servo` (ángulo manual) | — |
-| **7** | — | `7:s` (pausar *s* segundos), `7:0` (reanudar) | — |
 
 ---
 
