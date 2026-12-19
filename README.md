@@ -10,19 +10,20 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 
 ## Índice ℹ️
 
-- [Características de la versión definitiva](#caracteristicas-de-la-version-definitiva)
-- [Arquitectura del sistema](#arquitectura-del-sistema)
+- [Características de la versión definitiva](#caracteristicas-version-definitiva)
+- [Arquitectura del sistema](#arquitectura-sistema)
 - [Hardware usado](#hardware-usado)
-- [Conexiones del hardware](#conexiones-del-hardware)
-- [Estructura del repositorio, scripts y tests unitarios](#estructura-del-repositorio-scripts-y-tests-unitarios)
-- [Requisitos y puesta en marcha](#requisitos-y-puesta-en-marcha)
-- [Protocolo de codificación de los mensajes](#protocolo-de-codificacion-de-los-mensajes)
-- [Resolución de problemas frecuentes](#resolucion-de-problemas-frecuentes)
-- [Recorrido por las versiones documentado en vídeos](#recorrido-por-las-versiones-documentado-en-videos)
-- [Declaración de uso de la inteligencia artificial (IA)](#declaracion-de-uso-de-la-inteligencia-artificial-ia)
+- [Conexiones del hardware](#conexiones-hardware)
+- [Estructura del repositorio, scripts y tests unitarios](#estructura-repositorio-scripts-tests)
+- [Requisitos y puesta en marcha](#requisitos-puesta-en-marcha)
+- [Protocolo de codificación de los mensajes](#protocolo-mensajes)
+- [Resolución de problemas frecuentes](#resolucion-problemas)
+- [Recorrido por las versiones documentado en vídeos](#videos-versiones)
+- [Declaración de uso de la inteligencia artificial (IA)](#declaracion-ia)
 
 ---
 
+<a id="caracteristicas-version-definitiva"></a>
 ## Características de la versión definitiva ⭐
 
 ### Datos SAT → GCS (Interfaz gráfica de Python)
@@ -72,6 +73,7 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 
 ---
 
+<a id="arquitectura-sistema"></a>
 ## Arquitectura del sistema 💻
 
 El sistema se divide en tres partes conectadas:
@@ -81,6 +83,7 @@ El sistema se divide en tres partes conectadas:
 
 ---
 
+<a id="hardware-usado"></a>
 ## Hardware usado 🖲️
 
 ### SAT
@@ -106,7 +109,8 @@ El sistema se divide en tres partes conectadas:
 
 ---
 
-## Conexiones del hardware
+<a id="conexiones-hardware"></a>
+## Conexiones del hardware 🔌
 
 ### SAT
 - **Sensor DHT11:** `VCC` → `5V`, `GND` → `GND`, `DATA` → `Pin 2`
@@ -129,6 +133,7 @@ El sistema se divide en tres partes conectadas:
 
 ---
 
+<a id="estructura-repositorio-scripts-tests"></a>
 ## Estructura del repositorio, scripts y tests unitarios 🐍
 
 ```text
@@ -155,6 +160,7 @@ Proyecto_CC/
 
 ---
 
+<a id="requisitos-puesta-en-marcha"></a>
 ## Requisitos y puesta en marcha
 
 ### Librerías necesarias
@@ -177,6 +183,7 @@ python Interfaz_4.py
 
 ---
 
+<a id="protocolo-mensajes"></a>
 ## Protocolo de codificación de los mensajes 📋
 
 Los mensajes se transmiten en texto con campos separados por `:` y terminan con el *checksum* tras el último `:`.
@@ -196,6 +203,7 @@ Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a bina
 
 ---
 
+<a id="resolucion-problemas"></a>
 ## Resolución de problemas frecuentes
 
 - **Error al abrir el puerto serie en Python:** suele ocurrir porque el Monitor Serie del Arduino IDE está abierto o el puerto (`COM...` / `/dev/...`) es distinto al configurado en el script. Cierra otras conexiones al puerto y comprueba el nombre asignado por el sistema operativo.
@@ -203,6 +211,7 @@ Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a bina
 
 ---
 
+<a id="videos-versiones"></a>
 ## Recorrido por las versiones documentado en vídeos 🎞️
 
 - [**Vídeo de la versión 1**](https://www.youtube.com/watch?v=EAymErKZG9A)
@@ -212,6 +221,7 @@ Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a bina
 
 ---
 
+<a id="declaracion-ia"></a>
 ## Declaración de uso de la inteligencia artificial (IA) 🤖
 
 En este proyecto se ha utilizado la inteligencia artificial como herramienta de apoyo para estructurar código, proponer soluciones a incidencias de programación, revisar la redacción de la documentación y organizar las pruebas. Todo el código y el montaje físico han sido revisados, integrados y probados por los integrantes del grupo.
