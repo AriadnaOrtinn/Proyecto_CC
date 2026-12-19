@@ -10,16 +10,16 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 
 ## Índice ℹ️
 
-- [Características de la versión definitiva](#características-de-la-versión-definitiva)
+- [Características de la versión definitiva](#caracteristicas-de-la-version-definitiva)
 - [Arquitectura del sistema](#arquitectura-del-sistema)
 - [Hardware usado](#hardware-usado)
 - [Conexiones del hardware](#conexiones-del-hardware)
 - [Estructura del repositorio, scripts y tests unitarios](#estructura-del-repositorio-scripts-y-tests-unitarios)
 - [Requisitos y puesta en marcha](#requisitos-y-puesta-en-marcha)
-- [Protocolo de codificación de los mensajes](#protocolo-de-codificación-de-los-mensajes)
-- [Resolución de problemas frecuentes](#resolución-de-problemas-frecuentes)
-- [Recorrido por las versiones documentado en vídeos](#recorrido-por-las-versiones-documentado-en-vídeos)
-- [Declaración de uso de la inteligencia artificial (IA)](#declaración-de-uso-de-la-inteligencia-artificial-ia)
+- [Protocolo de codificación de los mensajes](#protocolo-de-codificacion-de-los-mensajes)
+- [Resolución de problemas frecuentes](#resolucion-de-problemas-frecuentes)
+- [Recorrido por las versiones documentado en vídeos](#recorrido-por-las-versiones-documentado-en-videos)
+- [Declaración de uso de la inteligencia artificial (IA)](#declaracion-de-uso-de-la-inteligencia-artificial-ia)
 
 ---
 
