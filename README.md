@@ -1,6 +1,6 @@
 # Proyecto CC // Sistema de Comunicación Satelital // Grupo 11 📡🛰️
 
-Este es el proyecto de **Ciencias de la Computación** del **Grupo 11**, formado por **Simón Ferrándiz**, **Alba Segarra** y **Ariadna Ortin**.
+Este es el proyecto de **Ciencias de la Computación** del **Grupo 11**, formado por **Simón Ferrándiz**, **Alba Segarra** y **Ariadna Ortín**.
 
 Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estación de tierra (**GCS**, siglas de *Ground Control Station*) utilizando dos placas de Arduino (una para cada componente) y una interfaz gráfica para la estación de tierra desarrollada en **Python**.
 
