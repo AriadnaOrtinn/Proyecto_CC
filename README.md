@@ -58,6 +58,7 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
   - `alarmas.txt`: fallos de lectura en sensores, superación de umbrales de temperatura o humedad, y fallos o recuperaciones de comunicación.
   - `observaciones.txt`: observaciones introducidas por el controlador.
   - `comandos.txt`: registro con marca de tiempo de las acciones y comandos enviados desde la interfaz.
+- Una interfaz idéntica en otro fichero (`Interfaz_4_PREVIEW.py`) para poder previsualizarla y ver sus gráficos sin necesidad de conectar los arduinos.
 
 ### Aspectos extra en la placa de la GCS y el SAT
 - **LED Verde:** se enciende al enviar datos de telemetría (en el SAT) y al recibirlos (en la GCS).
