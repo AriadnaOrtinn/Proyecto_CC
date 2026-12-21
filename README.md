@@ -71,6 +71,7 @@ Consiste en un sistema de comunicación entre un satélite (**SAT**) y una estac
 ### Sistema de verificación por CHECKSUM y enlace de comunicación
 - **Verificación por *checksum*:** `enviarConChecksum` suma los bytes del cuerpo del mensaje y añade el resultado al final; `verificarChecksum` recalcula la suma al recibirlo y comprueba que coincide para descartar mensajes corruptos.
 - **Enlace de comunicación:** el montaje incorpora módulos LoRa con antena para enlace inalámbrico de largo alcance y bajo consumo, además de la comunicación serie entre placas y la interfaz Python. Si se utiliza LoRa, deben emplearse las versiones `SAT_FINAL_BINARY.ino` y `GCS_FINAL_BINARY.ino` (que codifican los mensajes en binario para no saturar el LoRa); si no se usa LoRa, pueden emplearse también las versiones normales `SAT_FINAL.ino` y `GCS_FINAL.ino`.
+- También existen versiones por turnos por si la comunicación no funciona del todo bien: `GCS_FINAL_TURNS.ino` y `SAT_FINAL_TURNS.ino`
 
 ---
 
