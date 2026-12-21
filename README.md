@@ -220,7 +220,7 @@ Una vez montado el/los mensaje/s, como se ha especificado antes, se pasan a bina
 - [**Vídeo de la versión 1**](https://www.youtube.com/watch?v=EAymErKZG9A)
 - [**Vídeo de la versión 2**](https://www.youtube.com/watch?v=waNqrN2JaJw)
 - [**Vídeo de la versión 3**](https://www.youtube.com/watch?v=DOME02hsSDQ)
-- [**Vídeo de la versión 4 (FINAL)**]()
+- [**Vídeo de la versión 4 (FINAL)**](https://youtu.be/GWU01zIA7Bo?si=WS952xlUpAO4NcYC)
 
 ---
 
